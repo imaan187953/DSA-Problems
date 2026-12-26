@@ -1,17 +1,17 @@
 //Concatenation of an array
-//
-//
+//Time Complexity: O(n)
+//Space Complexity: O(n)
 #include<bits/stdc++.h>
 using namespace std;
 
 class Solution {
 public:
-    vector<int> runningSum(vector<int>& nums) {
-        int sum = 0;
-        for (int i = 0; i < nums.size(); i++) {
-            sum = sum + nums[i];
-            nums[i] = sum;
+    vector<int> getConcatenation(vector<int>& nums) {
+        vector<int> ans(2*nums.size());
+        for( int i = 0; i < nums.size(); i++) {
+            ans[i] = nums[i];
+            ans[i + nums.size()] = nums[i];
         }
-        return nums;
+        return ans;
     }
 };
